@@ -10,7 +10,7 @@ No API key needed. No manual setup. One click to install, one click to update.
 ![Orbital pill](screenshots/orbital-pill.png)
 
 > **Status:** Orbital is under active development. The current release is
-> **v7.6.0**. Features below are implemented and tested in automated tests;
+> **v7.7.0**. Features below are implemented and tested in automated tests;
 > some are still being verified on real laptops (see
 > [Honest status](#honest-status)).
 
@@ -18,13 +18,17 @@ No API key needed. No manual setup. One click to install, one click to update.
 
 ## Download
 
-Get the latest version from the
-[**Releases page**](https://github.com/khalidhasan11/orbital-agent/releases/latest):
+Direct download (v7.7.0) — or use the
+[**website**](https://khalidhasan11.github.io/orbital-agent/#download),
+where **⬇ Download OrbitalSetup** opens all options inline:
 
 | File | What it is |
 |---|---|
-| `OrbitalSetup.exe` | **Recommended.** Permanent install — Start Menu shortcut, optional Desktop shortcut and autostart, uninstaller included. |
-| `OrbitalAgent.exe` | Portable — just double-click, no install. |
+| [⬇ OrbitalSetup.exe](https://github.com/khalidhasan11/orbital-agent/releases/download/v7.7.0/OrbitalSetup.exe) (44 MB) | **Recommended.** Permanent install — Start Menu shortcut, optional Desktop shortcut and autostart, uninstaller included. |
+| [⬇ OrbitalAgent.exe](https://github.com/khalidhasan11/orbital-agent/releases/download/v7.7.0/OrbitalAgent.exe) (42 MB) | Portable — just double-click, no install. |
+| [⬇ orbital-brain-v4.1.orbitalbrain](https://github.com/khalidhasan11/orbital-agent/releases/download/v7.7.0/orbital-brain-v4.1.orbitalbrain) (12 MB) | Our own Orbital Brain v4.1 (normally installed by one-click Brain Update). |
+| [⬇ orbital-agent-v7.7.zip](https://github.com/khalidhasan11/orbital-agent/releases/download/v7.7.0/orbital-agent-v7.7.zip) (31 MB) | Source code. |
+| [Supported LLM models](https://github.com/khalidhasan11/orbital-agent/releases/download/v7.7.0/SUPPORTED-LLM-MODELS.md) | GGUF model links + SHA-256. |
 
 Windows may show a SmartScreen warning because the app is not code-signed yet:
 click **More info → Run anyway**.
@@ -79,7 +83,7 @@ active at a time, and the header always shows the truth:
 
 | Brain | What it is |
 |---|---|
-| **Orbital Brain** (default) | Orbital's own built-in neural brain (v4, 11.2M parameters). Offline, instant, understands English / বাংলা / roman Bangla, deep Windows knowledge. |
+| **Orbital Brain** (default) | Orbital's own built-in neural brain (v4.1, 11,229,900 parameters). Offline, instant, understands English / বাংলা / roman Bangla, deep Windows knowledge. |
 | **Local LLM** | A real open LLM (GGUF) running inside Orbital — see below. Offline, smarter answers and actions. |
 | **Muse AI** | Connect Muse (below) and Muse answers/acts as Orbital. |
 | **Other AI** | OpenRouter, Ollama and other connected providers (Settings → AI Connect). |
@@ -147,6 +151,44 @@ no nested panels:
 
 ---
 
+## 🧠 Orbital Brain v4.1 — our own brain
+
+Built and trained by us, inside Orbital from the start — no API key, no
+internet, instant.
+
+- **11,229,900 trainable parameters** (49,152×224 embedding + MLP
+  224→512→204, int8), ensemble 0.65 neural + 0.35 Naive Bayes.
+- **138,195 training examples**, **204 intents**, **527 knowledge entries**
+  — English / বাংলা / roman Bangla / typos.
+- Deep A–Z Windows knowledge, normal conversation, exact obedience
+  (negation doesn't act, questions don't execute, close closes),
+  multi-step commands in order.
+- Learns locally from corrections; one-click **Brain Update** downloads,
+  verifies, auto-installs, confirms latest, keeps rollback.
+- [⬇ Download Brain v4.1](https://github.com/khalidhasan11/orbital-agent/releases/download/v7.7.0/orbital-brain-v4.1.orbitalbrain)
+
+Honest note: it is a fast intent/knowledge neural model, not a full LLM —
+use Local LLM or Muse for deep reasoning.
+
+## All features checklist
+
+- [x] Floating cute pill (mic/keyboard/expand, click-outside shrink, drag, hidden from own capture, recording never hides controls)
+- [x] Voice wake word “Orbital” (opt-in, privacy dot) + Manual mode (mic fully off), live transcript, local whisper offline, spoken reply
+- [x] Ask-only keyboard mode, visible ⏎ Enter, brain selector at top, tiny ✓ toast
+- [x] Four exclusive brains: Orbital Brain / Local LLM / Muse AI / other AI — truthful header
+- [x] Local LLM GGUF (embedded llama.cpp, streaming, Stop, idle unload, Vulkan GPU option, add own .gguf)
+- [x] Models persist through uninstall/reinstall/update — auto-detect + auto-load, no redownload
+- [x] One-click Connect Muse (screen-verified Ready → Copy), persistent command queue
+- [x] Live screen, tap-to-click, highlight-before-click, overlay, guide/do
+- [x] Stop → Resume in same place, multi-step sequential exact obedience
+- [x] Safe Mode ON/OFF; shell/admin/delete/send/install/payment/personal/credentials always ask
+- [x] Local learning (toggle, what-learned, delete; secrets never recorded)
+- [x] One-click app + brain updates, thin live progress bar, SHA-256, rollback
+- [x] Permanent Setup + portable, one universal edition, RAM/GPU auto-adapt
+- [x] English/বাংলা full interface, Normal/Glass themes, action speed one line
+- [x] Chat history −/□/delete, one scroll only, custom instructions
+- [x] RAM/CPU/battery optimized in all states; Ctrl+Shift+Space + tray
+
 ## Local LLM (GGUF) — real LLM models inside Orbital
 
 Orbital ships with an embedded llama.cpp engine, so standard open LLM
@@ -165,8 +207,9 @@ install, no API key, fully offline.
 
 You can also **add your own `.gguf` file**, delete models to free space, and
 optionally download a Vulkan GPU engine for faster replies (CPU fallback is
-automatic). Models live in `%LocalAppData%\Orbital\models` and survive app
-updates.
+automatic). Models live in `%LocalAppData%\Orbital\models` and survive
+uninstall/reinstall/app updates — Orbital auto-detects and loads the
+selected model, so **no redownload** after reinstalling.
 
 ![Local LLM settings](screenshots/orbital-settings-llm.png)
 
@@ -242,8 +285,9 @@ never recorded.
 Orbital is a young, fast-moving project. Implemented and covered by
 automated tests, but still being verified on real laptops: installer
 shortcuts/autostart/uninstall, wake-word accuracy, Local LLM speed and
-Bangla quality at 4B+, GPU offload, and screenshot transfer to Muse over
-the connection (a permanent relay-based fix is in progress). The built-in
+Bangla quality at 4B+, GPU offload, and screenshot transfer to Muse (frame checksum/retry/resume shipped;
+permanent relay needs a one-time free Cloudflare deploy by the owner,
+verified tunnel fallback meanwhile). The built-in
 brain is a fast intent/knowledge model, not a full LLM — for deep
 reasoning use Local LLM or Muse. Interface screenshots above are rendered
 from the app's actual UI; sample chat/model entries are illustrative.
