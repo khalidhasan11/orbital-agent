@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbital Agent — a small floating AI assistant for Windows</title>
+<meta name="description" content="Orbital is a cute floating pill AI assistant for your Windows laptop. Talk or type in English, Bangla or roman Bangla. Built-in brain, local LLM (GGUF), Muse connect, voice wake word. No API key.">
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--text:#e6edf3;--muted:#9aa7b4;--accent:#10a37f;--accent2:#2dd4bf;--border:#2a3342}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Bengali",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--accent2)}img{max-width:100%;border-radius:14px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(13,17,23,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:10}
+nav{display:flex;align-items:center;gap:18px;padding:12px 0;flex-wrap:wrap}
+nav .logo{font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none}
+nav .logo span{color:var(--accent2)}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem}nav a:hover{color:var(--text)}
+nav .spacer{flex:1}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;background:var(--accent);color:#fff!important;font-weight:700;text-decoration:none;border:1px solid transparent}
+.btn:hover{background:#0d8a6b}.btn.ghost{background:transparent;border-color:var(--border);color:var(--text)!important}
+.hero{text-align:center;padding:72px 0 40px;background:radial-gradient(700px 340px at 50% 0%,rgba(45,212,191,.16),transparent 70%)}
+.hero h1{font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.15;margin:0 0 14px}
+.hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:680px;margin:0 auto 26px}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .note{font-size:.88rem;color:var(--muted);margin-top:14px}
+.hero img{margin-top:38px;box-shadow:0 24px 70px rgba(0,0,0,.55);border:1px solid var(--border)}
+section{padding:52px 0 8px}h2{font-size:1.8rem;margin:0 0 8px}h3{margin:26px 0 6px}
+.sub{color:var(--muted);margin-top:0;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;font-size:1.05rem}.card p{color:var(--muted);margin:0;font-size:.95rem}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:22px}
+.shots figure{margin:0}.shots img{border:1px solid var(--border);width:100%}
+.shots figcaption{color:var(--muted);font-size:.9rem;margin-top:8px;text-align:center}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:.95rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-weight:600}
+ol,ul{color:#cfd8e3}li{margin:6px 0}
+.callout{background:var(--panel2);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:16px 20px;margin:22px 0;color:#cfd8e3}
+footer{border-top:1px solid var(--border);margin-top:64px;padding:28px 0 44px;color:var(--muted);font-size:.92rem}
+code{background:var(--panel2);padding:1px 7px;border-radius:6px;font-size:.92em}
+@media(max-width:640px){.hero{padding-top:48px}table{font-size:.85rem}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="logo" href="#">◉ Orbital <span>Agent</span></a>
+  <a href="#features">Features</a><a href="#screenshots">Screenshots</a>
+  <a href="#how">How to use</a><a href="#models">Local LLM</a><a href="#faq">FAQ</a>
+  <span class="spacer"></span>
+  <a class="btn" href="https://github.com/khalidhasan11/orbital-agent/releases/latest">Download</a>
+</nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Your laptop, <span class="grad">one small pill</span> away.</h1>
+  <p>Orbital is a cute floating AI assistant for Windows. Talk to it or type — in
+  English, বাংলা, or roman Bangla — and it answers questions and does things on
+  your laptop for you. No API key. No manual setup.</p>
+  <div class="cta">
+    <a class="btn" href="https://github.com/khalidhasan11/orbital-agent/releases/latest">⬇ Download OrbitalSetup</a>
+    <a class="btn ghost" href="https://github.com/khalidhasan11/orbital-agent">GitHub</a>
+  </div>
+  <p class="note">Windows 10/11 · permanent install or portable · current release v7.6.0</p>
+  <img src="screenshots/orbital-panel.png" alt="Orbital panel with chat history, brain selector and Ask box" width="680">
+</div></div>
+
+<section id="features"><div class="wrap">
+  <h2>Features</h2>
+  <p class="sub">Everything is one click, inside the app. Technical detail stays hidden until you ask for it.</p>
+  <div class="grid">
+    <div class="card"><h3>🫧 Floating pill</h3><p>Small, cute, always on top. Mic, keyboard and expand in the bar; clicking outside shrinks it back. It moves aside while it works and hides from its own screen capture.</p></div>
+    <div class="card"><h3>🎤 Voice, your way</h3><p>Say “Orbital” to wake it (opt-in, on-device, privacy dot) — or Manual mode with the mic fully off until you tap. Live transcript while you speak, local whisper recognition, offline.</p></div>
+    <div class="card"><h3>🧠 Four brains, one selector</h3><p>Orbital Brain (built-in, offline), Local LLM (GGUF), Muse AI, or other connected AI — picked at the top beside Ask. Exactly one acts; the header never lies.</p></div>
+    <div class="card"><h3>🤖 Local LLM inside</h3><p>Real open models (Qwen, Gemma, Llama) run inside Orbital via an embedded llama.cpp engine. No Ollama, no API key, fully offline. Streaming replies, Stop cancels.</p></div>
+    <div class="card"><h3>🔗 Connect Muse in one click</h3><p>Tap Connect → Ready → Copy → paste to Muse. Orbital sets everything up itself; Muse then sees and controls the laptop through Orbital.</p></div>
+    <div class="card"><h3>🖥️ Live screen</h3><p>Watch what Orbital sees, tap the preview to click there, highlight-before-click, and Stop/Resume in the same place.</p></div>
+    <div class="card"><h3>🛡️ Safe Mode</h3><p>ON asks before risky actions; OFF runs lawful actions without asking. Shell/admin, delete, send, install, payment and credentials always ask.</p></div>
+    <div class="card"><h3>🌱 Learns from corrections</h3><p>Local learning remembers commands and your corrections — on your laptop only, viewable and deletable anytime. Secrets are never recorded.</p></div>
+    <div class="card"><h3>⬆️ One-click updates</h3><p>App and brain update separately, with a thin live progress bar, SHA-256 verification and automatic install. No raw links in normal use.</p></div>
+  </div>
+</div></section>
+
+<section id="screenshots"><div class="wrap">
+  <h2>Interface</h2>
+  <p class="sub">Rendered from the app's actual UI; sample chat and model entries are illustrative.</p>
+  <div class="shots">
+    <figure><img src="screenshots/orbital-pill.png" alt="Orbital floating pill"><figcaption>The pill — orb, status, mic, keyboard, expand</figcaption></figure>
+    <figure><img src="screenshots/orbital-ask.png" alt="Ask Orbital box"><figcaption>Keyboard opens only the Ask box, with a visible ⏎ Enter</figcaption></figure>
+    <figure><img src="screenshots/orbital-listening.png" alt="Orbital listening with live transcript"><figcaption>Listening — waveform and your words, live</figcaption></figure>
+    <figure><img src="screenshots/orbital-settings-llm.png" alt="Local LLM settings with model catalog"><figcaption>Settings → Local LLM model catalog</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How to use</h2>
+  <h3>Install</h3>
+  <ol>
+    <li>Download <strong>OrbitalSetup.exe</strong> from the <a href="https://github.com/khalidhasan11/orbital-agent/releases/latest">latest release</a> (permanent install: Start Menu shortcut, optional Desktop shortcut/autostart, uninstaller). Prefer no install? Use the portable <strong>OrbitalAgent.exe</strong>.</li>
+    <li>SmartScreen may warn because the app isn't code-signed yet: <strong>More info → Run anyway</strong>.</li>
+    <li>Orbital appears as a pill at the top-center. Reopen anytime with <code>Ctrl+Shift+Space</code> or the tray icon.</li>
+  </ol>
+  <h3>Talk or type</h3>
+  <ul>
+    <li><strong>🎤 Mic</strong> — tap and speak; watch <em>Listening…</em> and your live transcript, then Orbital acts.</li>
+    <li><strong>⌨️ Keyboard</strong> — opens only the Ask box. Type and press <strong>⏎ Enter</strong>.</li>
+    <li><strong>⌄ Expand</strong> — full panel: Live, Voice, Stop/Resume, chat history (− hide, □ show, trash delete), Settings.</li>
+    <li><strong>Voice mode</strong> (Settings): <em>Wake</em> = say “Orbital, notepad kholo”; <em>Manual</em> = mic fully off until you tap.</li>
+  </ul>
+  <h3>Pick a brain</h3>
+  <ul>
+    <li><strong>Orbital Brain</strong> — built-in, offline, instant; English / বাংলা / roman Bangla, deep Windows knowledge.</li>
+    <li><strong>Local LLM</strong> — download a model in Settings → Local LLM, then select it at the top.</li>
+    <li><strong>Muse AI</strong> — tap <strong>Connect</strong> beside the selector, wait for <strong>Ready</strong>, tap <strong>Copy</strong>, paste to Muse in chat.</li>
+    <li><strong>Other AI</strong> — OpenRouter, Ollama and more in Settings → AI Connect.</li>
+  </ul>
+  <div class="callout"><strong>Safe Mode:</strong> ON asks <em>Allow once / Cancel</em> before risky actions; OFF runs lawful actions without asking. Shell/admin, deleting, sending, installing, payment, personal data and passwords always ask first — either way.</div>
+</div></section>
+
+<section id="models"><div class="wrap">
+  <h2>Supported Local LLM models</h2>
+  <p class="sub">Download inside Orbital (Settings → Local LLM) with size, license, RAM-fit and SHA-256 verification — or grab the GGUF from Hugging Face and add your own file. Models live in <code>%LocalAppData%\Orbital\models</code> and survive updates.</p>
+  <table>
+    <tr><th>Model</th><th>Size</th><th>RAM</th><th>License</th><th>Link</th></tr>
+    <tr><td>Qwen2.5 0.5B Instruct</td><td>0.5 GB</td><td>2 GB</td><td>Apache-2.0</td><td><a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF">Hugging Face</a></td></tr>
+    <tr><td>Qwen2.5 1.5B Instruct</td><td>1.1 GB</td><td>4 GB</td><td>Apache-2.0</td><td><a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF">Hugging Face</a></td></tr>
+    <tr><td>Qwen2.5 3B Instruct</td><td>2.1 GB</td><td>6 GB</td><td>Qwen License</td><td><a href="https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF">Hugging Face</a></td></tr>
+    <tr><td>Gemma 3 4B Instruct</td><td>2.5 GB</td><td>8 GB</td><td>Gemma Terms</td><td><a href="https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF">Hugging Face</a></td></tr>
+    <tr><td>Qwen2.5 7B Instruct</td><td>4.7 GB</td><td>10 GB</td><td>Apache-2.0</td><td><a href="https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF">Hugging Face</a></td></tr>
+    <tr><td>Llama 3.1 8B Instruct</td><td>4.9 GB</td><td>10 GB</td><td>Llama 3.1 Community</td><td><a href="https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF">Hugging Face</a></td></tr>
+    <tr><td>Qwen2.5 14B Instruct</td><td>9.0 GB</td><td>16 GB</td><td>Apache-2.0</td><td><a href="https://huggingface.co/bartowski/Qwen2.5-14B-Instruct-GGUF">Hugging Face</a></td></tr>
+  </table>
+  <p class="sub" style="margin-top:14px">All catalog models are Q4_K_M GGUF. When a Local LLM acts, it must output a validated action plan — Orbital checks every step; the model never runs raw shell commands.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>FAQ &amp; troubleshooting</h2>
+  <h3>Is my data sent anywhere?</h3>
+  <p class="sub">The built-in brain, voice recognition and Local LLM run on your laptop. Nothing leaves it unless you connect an online brain (Muse / other AI). Wake-word listening is opt-in and on-device; Manual mode turns the mic fully off.</p>
+  <h3>Muse connect fails — what now?</h3>
+  <p class="sub">Tap Retry, copy details only after <strong>Ready</strong>, and check <strong>Diagnostics</strong> for the stage that failed.</p>
+  <h3>Voice doesn't hear me</h3>
+  <p class="sub">Settings → Voice → Mic test (3s); check Windows microphone permission; try Voice repair.</p>
+  <h3>Local LLM is slow</h3>
+  <p class="sub">Pick a smaller model, or download the optional Vulkan GPU engine in Settings → Local LLM (CPU fallback is automatic).</p>
+  <h3>How honest is “it works”?</h3>
+  <p class="sub">Orbital is young and fast-moving. Features are implemented and covered by automated tests; installer shortcuts/autostart, wake-word accuracy, 4B+ Bangla quality, GPU offload and screenshot transfer to Muse are still being verified on real laptops (a permanent relay-based screenshot fix is in progress). The built-in brain is a fast intent/knowledge model, not a full LLM — use Local LLM or Muse for deep reasoning.</p>
+</div></section>
+
+<footer><div class="wrap">
+  Orbital Agent · <a href="https://github.com/khalidhasan11/orbital-agent">github.com/khalidhasan11/orbital-agent</a> ·
+  <a href="https://github.com/khalidhasan11/orbital-agent/releases/latest">Latest release</a><br>
+  Bundled components keep their own licenses (llama.cpp — MIT; whisper.cpp — MIT; model licenses shown before download).
+</div></footer>
+</body>
+</html>
