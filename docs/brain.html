@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbital Brain — Orbital Agent</title><meta name="description" content="Orbital Brain v4.1 — our own 11,229,900-parameter neural brain, built into Orbital.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='%232dd4bf'/><circle cx='50' cy='50' r='46' fill='none' stroke='%238b7cf6' stroke-width='5' stroke-dasharray='10 8'/></svg>">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-orb"></span>Orbital <em>Agent</em></a>
+<button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="main-nav" id="mainNav"><a href="index.html" class="">Home</a><a href="features.html" class="">Features</a><a href="brain.html" class="active">Brain</a><a href="models.html" class="">Models</a><a href="guide.html" class="">Guide</a><a href="screenshots.html" class="">Screenshots</a><a href="faq.html" class="">FAQ</a><a class="nav-cta" href="download.html">⬇ Download</a></nav></header>
+<main>
+<section class="page-hero reveal"><p class="eyebrow">Our own brain</p><h1>🧠 Orbital Brain v4.1</h1>
+<p class="lead">Built and trained by us, inside Orbital from the start — no API key, no internet, instant answers and actions in English, বাংলা and roman Bangla.</p></section>
+<section class="section reveal"><div class="stats">
+<div class="stat"><b class="count" data-count="11229900">0</b><span>trainable parameters</span></div>
+<div class="stat"><b class="count" data-count="138195">0</b><span>training examples</span></div>
+<div class="stat"><b class="count" data-count="527">0</b><span>knowledge entries</span></div>
+<div class="stat"><b class="count" data-count="204">0</b><span>intents</span></div></div></section>
+<section class="section"><div class="cards">
+<div class="card reveal"><h3>Architecture</h3><p>49,152×224 embedding + MLP 224→512→204, int8 weights, ensemble 0.65 neural + 0.35 Naive Bayes. Pure-Go inference, ~11 MB in RAM, corrupt-package fallback and rollback built in.</p></div>
+<div class="card reveal"><h3>Knows your computer A–Z</h3><p>Deep Windows knowledge — ask for a setting buried inside Control Panel and it opens the exact page. Normal questions get normal answers: greetings, jokes, general knowledge.</p></div>
+<div class="card reveal"><h3>Obeys exactly</h3><p>Question form never executes. Close closes. Negation doesn't act. Multi-step commands run sequentially with Stop between steps.</p></div>
+<div class="card reveal"><h3>Learns locally</h3><p>Correct it once — “no, I meant…” — and the lesson applies immediately. Stored only on your laptop, viewable and deletable, secrets never recorded.</p></div>
+<div class="card reveal"><h3>Updates itself</h3><p>One-click Brain Update downloads, verifies, auto-installs and confirms whether you are on the latest brain. Previous brain kept for rollback.</p></div>
+<div class="card reveal"><h3>Honest limit</h3><p>It is a fast intent/knowledge neural model, not a full LLM. For deep reasoning, switch the selector to <a href="models.html">Local LLM</a> or Muse — one tap, same pill.</p></div></div>
+<p class="reveal"><a class="btn" href="https://github.com/khalidhasan11/orbital-agent/releases/download/v7.8.0/orbital-brain-v4.1.orbitalbrain">⬇ Download Brain v4.1 (12 MB)</a> <a class="btn ghost" href="download.html">Get Orbital</a></p></section></main><footer class="site-footer"><div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-orb"></span>Orbital <em>Agent</em></a>
+<p>A small floating AI assistant for Windows. English · বাংলা · roman Bangla.</p></div>
+<div><h4>Product</h4><a href="features.html">Features</a><a href="brain.html">Orbital Brain</a><a href="models.html">Local LLM models</a><a href="screenshots.html">Screenshots</a></div>
+<div><h4>Help</h4><a href="guide.html">How to use</a><a href="faq.html">FAQ & troubleshooting</a><a href="download.html">Download</a></div>
+<div><h4>Project</h4><a href="https://github.com/khalidhasan11/orbital-agent">GitHub</a><a href="https://github.com/khalidhasan11/orbital-agent/releases/tag/v7.8.0">Release v7.8.0</a><a href="https://github.com/khalidhasan11/orbital-agent/releases/download/v7.8.0/SUPPORTED-LLM-MODELS.md">Supported models list</a></div>
+</div><p class="foot-note">Orbital Agent v7.8.0 · Brain v4.1 · Provided as-is. Bundled llama.cpp / whisper.cpp keep their MIT licenses; model licenses are shown before download.</p></footer>
+<script src="assets/app.js"></script></body></html>
