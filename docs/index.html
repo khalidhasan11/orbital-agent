@@ -1,241 +1,39 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Orbital Agent — a small floating AI assistant for Windows</title>
-<meta name="description" content="Orbital is a cute floating pill AI assistant for Windows. English, Bangla, roman Bangla. Own Orbital Brain v4.1, local LLM GGUF, Muse connect, voice wake word. No API key.">
-<style>
-:root{--bg:#0b0f14;--panel:#141b24;--panel2:#1a2330;--text:#e8f0f2;--muted:#9fb0bc;--accent:#10a37f;--accent2:#2dd4bf;--violet:#8b7cf6;--border:#263241}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Bengali",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
-a{color:var(--accent2)}img{max-width:100%;border-radius:14px}.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;background:rgba(11,15,20,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:50}
-nav{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}nav .logo{font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none}nav .logo span{color:var(--accent2)}nav a{color:var(--muted);text-decoration:none;font-size:.95rem}nav a:hover{color:var(--text)}nav .spacer{flex:1}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;background:linear-gradient(135deg,var(--accent),#0d8a6b);color:#fff!important;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:1rem;transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(16,163,127,.35)}.btn.ghost{background:transparent;border-color:var(--border);color:var(--text)!important}
-.hero{text-align:center;padding:76px 0 44px;position:relative;background:radial-gradient(760px 360px at 50% 0%,rgba(45,212,191,.18),transparent 70%),radial-gradient(500px 300px at 85% 20%,rgba(139,124,246,.14),transparent 70%)}
-.orb{width:92px;height:92px;margin:0 auto 22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a7f3ea,#2dd4bf 38%,#10a37f 68%,#0b5f4a);box-shadow:0 0 0 10px rgba(45,212,191,.08),0 24px 60px rgba(16,163,127,.35);position:relative;animation:float 4.5s ease-in-out infinite}
-.orb:before,.orb:after{content:"";position:absolute;top:36px;width:10px;height:14px;border-radius:50%;background:#07332a}.orb:before{left:28px}.orb:after{right:28px}
-.orb i{position:absolute;left:50%;top:56px;width:26px;height:14px;border-bottom:4px solid #07332a;border-radius:50%;transform:translateX(-50%)}
-.orb .ring{position:absolute;inset:-16px;border:2px dashed rgba(45,212,191,.45);border-radius:50%;animation:spin 16s linear infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes spin{to{transform:rotate(360deg)}}
-.hero h1{font-size:clamp(2rem,5.5vw,3.5rem);line-height:1.15;margin:0 0 14px}.grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--violet),var(--accent));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:grad 7s linear infinite}@keyframes grad{to{background-position:220% 0}}
-.hero p{color:var(--muted);font-size:1.15rem;max-width:700px;margin:0 auto 26px}.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.note{font-size:.9rem;color:var(--muted);margin-top:14px}
-.hero>div>img{margin-top:38px;box-shadow:0 24px 70px rgba(0,0,0,.55);border:1px solid var(--border)}
-.dl{max-width:760px;margin:22px auto 0;text-align:left;background:rgba(20,27,36,.96);border:1px solid var(--border);border-radius:20px;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(-14px) scale(.98);pointer-events:none;max-height:0;overflow:hidden;transition:opacity .38s ease,transform .38s cubic-bezier(.2,.9,.25,1.15),max-height .5s ease,visibility 0s linear .5s}
-.dl[hidden]{display:none!important}
-.dl.open{opacity:1;visibility:visible;transform:none;pointer-events:auto;max-height:900px;transition:opacity .38s ease,transform .38s cubic-bezier(.2,.9,.25,1.15),max-height .5s ease,visibility 0s}
-.dl.open a.opt{animation:dlIn .45s ease both}.dl.open a.opt:nth-of-type(2){animation-delay:.05s}.dl.open a.opt:nth-of-type(3){animation-delay:.1s}.dl.open a.opt:nth-of-type(4){animation-delay:.15s}.dl.open a.opt:nth-of-type(5){animation-delay:.2s}.dl.open a.opt:nth-of-type(6){animation-delay:.25s}
-@keyframes dlIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.dl h3{margin:12px 14px 4px}.dl .sub2{color:var(--muted);margin:0 14px 10px;font-size:.93rem}
-.dl a.opt{display:flex;gap:14px;align-items:center;padding:14px;border-radius:14px;text-decoration:none;color:var(--text);transition:background .2s,transform .2s}.dl a.opt:hover{background:var(--panel2);transform:translateX(4px)}
-.dl .ic{font-size:1.5rem;width:44px;height:44px;display:grid;place-items:center;background:var(--panel2);border-radius:12px;flex:none}.dl b{display:block}.dl small{color:var(--muted)}.dl .size{margin-left:auto;color:var(--accent2);font-weight:700;white-space:nowrap}
-section{padding:56px 0 8px}h2{font-size:1.85rem;margin:0 0 8px}h3{margin:26px 0 6px}.sub{color:var(--muted);margin-top:0;max-width:760px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px;margin-top:22px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;transition:transform .3s,border-color .3s}.card:hover{transform:translateY(-5px);border-color:rgba(45,212,191,.55)}.card h3{margin:0 0 6px;font-size:1.05rem}.card p{color:var(--muted);margin:0;font-size:.95rem}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:22px}.shots figure{margin:0}.shots img{border:1px solid var(--border);width:100%;transition:transform .35s}.shots figure:hover img{transform:scale(1.02)}.shots figcaption{color:var(--muted);font-size:.9rem;margin-top:8px;text-align:center}
-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:.95rem}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border)}th{color:var(--muted)}tr{transition:background .2s}tbody tr:hover{background:var(--panel)}
-ol,ul{color:#cfd8e3}li{margin:6px 0}.callout{background:var(--panel2);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:16px 20px;margin:22px 0;color:#cfd8e3}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:24px 0}.stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center}.stat b{font-size:1.7rem;color:var(--accent2);display:block}.stat span{color:var(--muted);font-size:.9rem}
-.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:8px 26px;margin-top:18px;padding:0;list-style:none}.check li{margin:0;padding:9px 12px;background:var(--panel);border:1px solid var(--border);border-radius:12px}.check li:before{content:"✓ ";color:var(--accent2);font-weight:800}
-.wave{display:flex;gap:4px;justify-content:center;align-items:center;height:34px;margin:18px 0 2px}.wave i{width:5px;border-radius:99px;background:var(--accent2);animation:wave 1.1s ease-in-out infinite}.wave i:nth-child(2n){animation-delay:.15s}.wave i:nth-child(3n){animation-delay:.3s}@keyframes wave{0%,100%{height:8px}50%{height:30px}}
-footer{border-top:1px solid var(--border);margin-top:64px;padding:28px 0 44px;color:var(--muted);font-size:.92rem}code{background:var(--panel2);padding:1px 7px;border-radius:6px;font-size:.92em}
-@media(max-width:640px){.hero{padding-top:48px}table{font-size:.85rem}th,td{padding:8px}.dl .size{display:none}}
-/* === Obvious motion pass: visible immediately on open === */
-body{background:radial-gradient(900px 500px at 15% -5%,rgba(45,212,191,.16),transparent 60%),radial-gradient(800px 500px at 90% 10%,rgba(139,124,246,.16),transparent 60%),var(--bg);background-attachment:fixed}
-#stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9}
-header,footer,section,.hero{position:relative;z-index:1}
-.hero{overflow:hidden}
-.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none}
-.hero:before{width:340px;height:340px;left:-80px;top:40px;background:#10a37f;animation:blob 9s ease-in-out infinite alternate}
-.hero:after{width:300px;height:300px;right:-60px;top:120px;background:#8b7cf6;animation:blob 11s ease-in-out infinite alternate-reverse}
-@keyframes blob{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,45px) scale(1.25)}}
-.hero .wrap{position:relative;z-index:2}
-.orb{width:118px;height:118px;animation:orbFloat 3.2s ease-in-out infinite,orbGlow 2.2s ease-in-out infinite}
-.orb:before{top:46px;left:36px;animation:blink 3.8s infinite}.orb:after{top:46px;right:36px;animation:blink 3.8s infinite}
-.orb i{top:72px;width:34px}
-.orb .ring{inset:-24px;border-width:3px;animation:spin 7s linear infinite}
-.orb .ring2{position:absolute;inset:-42px;border:2px solid rgba(139,124,246,.35);border-radius:50%;animation:spinRev 11s linear infinite}
-.orb .sat{position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8b7cf6);box-shadow:0 0 18px #8b7cf6;top:-8px;left:50%;transform-origin:0 67px;animation:orbit 4s linear infinite}
-.orb .sat2{background:radial-gradient(circle at 35% 30%,#fff,#2dd4bf);box-shadow:0 0 18px #2dd4bf;width:12px;height:12px;animation:orbit 6.5s linear infinite reverse}
-@keyframes orbFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-20px) rotate(2deg)}}
-@keyframes orbGlow{0%,100%{box-shadow:0 0 0 10px rgba(45,212,191,.10),0 24px 60px rgba(16,163,127,.45)}50%{box-shadow:0 0 0 26px rgba(45,212,191,.05),0 30px 90px rgba(45,212,191,.75)}}
-@keyframes spinRev{to{transform:rotate(-360deg)}}
-@keyframes orbit{from{transform:rotate(0deg) translateX(0)}to{transform:rotate(360deg)}}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
-.hero h1{animation:rise .9s cubic-bezier(.2,.9,.3,1.2) both}
-.hero p{animation:rise .9s .15s cubic-bezier(.2,.9,.3,1.2) both}
-.hero .cta{animation:rise .9s .3s cubic-bezier(.2,.9,.3,1.2) both}
-.hero .note{animation:rise .9s .45s ease both}
-.hero>div>img{animation:heroImg 5s ease-in-out infinite}
-@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes heroImg{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.grad{animation:grad 3.5s linear infinite}
-.btn{position:relative;overflow:hidden;animation:btnPulse 2.6s ease-in-out infinite}
-.btn:after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
-@keyframes shine{0%{left:-80%}55%,100%{left:130%}}
-@keyframes btnPulse{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,.45)}50%{box-shadow:0 0 0 12px rgba(45,212,191,0)}}
-.wave{height:48px}.wave i{width:7px;animation-duration:.75s}
-@keyframes wave{0%,100%{height:10px;opacity:.55}50%{height:44px;opacity:1}}
-.card{transition:transform .35s,border-color .35s,box-shadow .35s}
-.card:hover{transform:translateY(-9px) rotate(-.6deg) scale(1.02);box-shadow:0 22px 45px rgba(0,0,0,.45),0 0 0 1px rgba(45,212,191,.35)}
-.card h3{display:inline-block}.card:hover h3{animation:wiggle .55s ease}
-@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg) scale(1.05)}75%{transform:rotate(2deg)}}
-.stat{animation:statFloat 4s ease-in-out infinite}.stat:nth-child(2){animation-delay:.5s}.stat:nth-child(3){animation-delay:1s}.stat:nth-child(4){animation-delay:1.5s}
-@keyframes statFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.check li{transition:transform .25s,border-color .25s}.check li:hover{transform:translateX(7px);border-color:rgba(45,212,191,.6)}
-.shots figure{transition:transform .35s}.shots figure:hover{transform:translateY(-8px) rotate(-.7deg)}
-.reveal{transition:opacity .85s ease,transform .85s cubic-bezier(.2,.9,.3,1.15)}
-.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid var(--border);padding:12px 0;color:var(--accent2);font-weight:700;position:relative;z-index:1;background:rgba(20,27,36,.65)}
-.marquee span{display:inline-block;padding-left:100%;animation:marquee 22s linear infinite}
-@keyframes marquee{to{transform:translateX(-100%)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}#stars{display:none}}
-</style></head><body><canvas id="stars" aria-hidden="true"></canvas>
-<header><div class="wrap"><nav><a class="logo" href="#">◉ Orbital <span>Agent</span></a>
-<a href="#download" data-dl aria-expanded="false" aria-controls="download">Download</a><a href="#features">Features</a><a href="#brain">Orbital Brain</a><a href="#screenshots">Screenshots</a><a href="#how">How to use</a><a href="#models">Local LLM</a><a href="#faq">FAQ</a><span class="spacer"></span>
-<button class="btn" data-dl aria-expanded="false" aria-controls="download">⬇ Download</button></nav></div></header>
-
-<div class="hero"><div class="wrap">
-<div class="orb" aria-hidden="true"><span class="ring"></span><span class="ring2"></span><span class="sat"></span><span class="sat sat2"></span><i></i></div>
-<h1>Your laptop, <span class="grad">one small pill</span> away.</h1>
-<p>Orbital is a cute floating AI assistant for Windows. Talk or type — English, বাংলা, or roman Bangla — and it answers and does things on your laptop. Own brain built in. No API key. No manual setup.</p>
-<div class="cta"><button class="btn" data-dl aria-expanded="false" aria-controls="download">⬇ Download OrbitalSetup</button><a class="btn ghost" href="#features">See all features</a></div>
-<div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<p class="note">Windows 10/11 · permanent install or portable · current release <b>v7.7.0</b> · Brain v4.1</p>
-<div class="dl" id="download" role="region" aria-label="Download options" aria-hidden="true" hidden>
-<h3>⬇ Download Orbital v7.7.0 — pick one</h3><p class="sub2">Direct download from here. No need to go to GitHub. SmartScreen may warn (unsigned): <b>More info → Run anyway</b>.</p>
-<a class="opt" href="https://github.com/khalidhasan11/orbital-agent/releases/download/v7.7.0/OrbitalSetup.exe"><span class="ic">💾</span><span><b>OrbitalSetup.exe — permanent install ⭐ recommended</b><small>Start Menu shortcut, optional Desktop/autostart, uninstaller. Install once, never open the download file again.</small></span><span class="size">44 MB</span></a>
-<a class="opt" href="https://github.com/khalidhasan11/orbital-agent/releases/download/v7.7.0/OrbitalAgent.exe"><span class="ic">🫧</span><span><b>OrbitalAgent.exe — portable</b><small>No install. Double-click and use.</small></span><span class="size">42 MB</span></a>
-<a class="opt" href="https://github.com/khalidhasan11/orbital-agent/releases/download/v7.7.0/orbital-brain-v4.1.orbitalbrain"><span class="ic">🧠</span><span><b>Orbital Brain v4.1 — our own brain</b><small>11.2M-parameter neural brain. Normally one-click Brain Update inside Orbital installs it automatically.</small></span><span class="size">12 MB</span></a>
-<a class="opt" href="#models"><span class="ic">🤖</span><span><b>Supported Local LLM models (GGUF)</b><small>Qwen · Gemma · Llama — download inside Orbital, or direct GGUF links below. Stored on your PC, no redownload after reinstall.</small></span><span class="size">0.5–9 GB</span></a>
-<a class="opt" href="https://github.com/khalidhasan11/orbital-agent/releases/download/v7.7.0/orbital-agent-v7.7.zip"><span class="ic">📦</span><span><b>Source code (.zip)</b><small>Full Orbital source for developers.</small></span><span class="size">31 MB</span></a>
-<a class="opt" href="https://github.com/khalidhasan11/orbital-agent/releases/download/v7.7.0/SUPPORTED-LLM-MODELS.md"><span class="ic">📄</span><span><b>Supported LLM models list</b><small>All model links + SHA-256 checksums.</small></span><span class="size">3 KB</span></a>
-</div>
-<img src="screenshots/orbital-panel.png" alt="Orbital panel with chat, brain selector and Ask box" width="680">
-</div></div>
-
-<div class="marquee" aria-hidden="true"><span>✦ Orbital Brain v4.1 &nbsp; ✦ Local LLM GGUF &nbsp; ✦ Voice wake word &nbsp; ✦ English · বাংলা · roman Bangla &nbsp; ✦ Connect Muse &nbsp; ✦ No API key &nbsp; ✦ One-click update &nbsp; ✦ Cute floating pill</span></div>
-<section id="features"><div class="wrap reveal"><h2>All features</h2><p class="sub">Everything one click, inside the app. Technical detail hidden until you ask.</p>
-<div class="grid">
-<div class="card"><h3>🫧 Floating pill</h3><p>Cute, small, always on top, draggable. Mic, keyboard, expand in the bar. Click outside to shrink. Moves aside while working, hidden from its own capture. Recording never hides the controls.</p></div>
-<div class="card"><h3>🎤 Voice — wake or manual</h3><p>Say “Orbital, notepad kholo” (opt-in, on-device, privacy dot, battery-saver pause) or Manual mode: mic fully off, no false wakes. Live waveform + transcript in front of you, local whisper, offline, interruptible, spoken reply.</p></div>
-<div class="card"><h3>⌨️ Ask box + Enter</h3><p>Keyboard opens only the Ask box. Visible ⏎ Enter button + Enter key. Brain/model selector right at the top beside Ask, with a tiny ✓ toast on select.</p></div>
-<div class="card"><h3>🧠 Four brains, exclusive</h3><p>Orbital Brain, Local LLM, Muse AI, other AI — exactly one acts, header always truthful, never silent switching or double execution.</p></div>
-<div class="card"><h3>🤖 Local LLM (GGUF)</h3><p>Embedded llama.cpp engine — Qwen/Gemma/Llama inside Orbital. No Ollama/API key, offline, streaming, Stop cancels, idle unload, optional Vulkan GPU, add your own .gguf.</p></div>
-<div class="card"><h3>🔗 Connect Muse, one click</h3><p>Connect beside the brain selector → Ready (screen-verified) → Copy → paste to Muse. No PowerShell, no raw links. Muse answers as Orbital's personality.</p></div>
-<div class="card"><h3>🖥️ Live screen</h3><p>See what Orbital sees, tap preview to click there, highlight-before-click, overlay annotations, guide or do mode.</p></div>
-<div class="card"><h3>⏹️ Stop → Resume</h3><p>Stop halts instantly, even between multi-step steps. Resume appears in Stop's exact place — no separate top button.</p></div>
-<div class="card"><h3>🛡️ Safe Mode</h3><p>ON asks before risky actions; OFF runs lawful actions without asking. Shell/admin, delete, send, install, payment, personal data, passwords always ask.</p></div>
-<div class="card"><h3>🌱 Local learning</h3><p>Learns commands + your corrections on your laptop only. Learning ON/OFF, “what learned” view, delete anytime. Secrets/screen never recorded.</p></div>
-<div class="card"><h3>⬆️ One-click updates</h3><p>App + Brain update separately: thin live download/install bar, SHA-256 verified, auto-install, rollback. No raw URLs/hashes in normal UI.</p></div>
-<div class="card"><h3>💾 Permanent install</h3><p>Setup installs per-user (no admin), Start Menu, optional Desktop/autostart, uninstaller. Portable exe also available. One universal edition, auto-adapts to RAM/GPU.</p></div>
-</div>
-<ul class="check">
-<li>English / বাংলা interface — fully one language, never mixed labels</li><li>Understands English, Bangla script, roman Bangla/Banglish + typos</li>
-<li>Normal questions answered normally; question-form never executes</li><li>“Close X” closes — never opens; negation never acts</li>
-<li>Multi-step commands, sequential, exact obedience, Stop between steps</li><li>Deep Windows knowledge — finds settings deep in Control Panel</li>
-<li>Chat history − hide / □ show / small trash delete</li><li>One scroll only — no nested scroll areas</li>
-<li>Action speed Deliberate/Balanced/Fast in one line</li><li>Normal + Glass themes, cute orb with eyes/blink/smile</li>
-<li>Custom instructions</li><li>Voice language Auto/English/Bangla, mic test + repair</li>
-<li>Other AI: OpenRouter (model picker), Ollama, Hugging Face, Gemini</li><li>Muse queue persists — commands never silently dropped</li>
-<li>Screenshot frame parts with checksum/retry/resume</li><li>RAM/CPU/battery optimized idle, connected, live, voice, hidden</li>
-<li>Models survive update/reinstall — auto-detect, auto-load, no redownload</li><li>Voice model separate hidden folder, preserved across updates</li>
-<li>Ctrl+Shift+Space + tray icon</li><li>Privacy: offline by default, wake opt-in, Manual = mic off</li>
-</ul></div></section>
-
-<section id="brain"><div class="wrap reveal"><h2>🧠 Orbital Brain v4.1 — our own brain</h2>
-<p class="sub">Built and trained by us, inside Orbital from the start — no API key, no internet, instant. A genuine neural model, not just rules: a neural network + Naive Bayes ensemble that understands what you mean in English, বাংলা and roman Bangla, answers normal questions normally, and plans exact actions.</p>
-<div class="stats">
-<div class="stat"><b data-count="11229900">0</b><span>trainable parameters</span></div>
-<div class="stat"><b data-count="138195">0</b><span>training examples</span></div>
-<div class="stat"><b data-count="527">0</b><span>knowledge entries</span></div>
-<div class="stat"><b data-count="204">0</b><span>intents</span></div>
-</div>
-<ul>
-<li><b>Architecture:</b> 49,152×224 embedding + MLP 224→512→204, int8, ensemble 0.65 neural + 0.35 Naive Bayes.</li>
-<li><b>Knows:</b> deep A–Z Windows (settings, Control Panel, troubleshooting), apps open/close, conversation, general knowledge, CapCut/design choices on “random” requests.</li>
-<li><b>Obeys exactly:</b> does what you said, nothing beyond; negation doesn't act; ambiguous asks instead of guessing; multi-step in order.</li>
-<li><b>Learns locally:</b> corrections become lessons immediately (Learning toggle, view/delete in Settings → Brain).</li>
-<li><b>Updates itself:</b> one-click Brain Update downloads, verifies, auto-installs, confirms latest, keeps rollback. <a href="https://github.com/khalidhasan11/orbital-agent/releases/download/v7.7.0/orbital-brain-v4.1.orbitalbrain">Download Brain v4.1 directly (12 MB)</a>.</li>
-</ul>
-<div class="callout">Honest note: Orbital Brain is a fast intent/knowledge neural model, not a full LLM. For deep reasoning, switch the top selector to <b>Local LLM</b> or <b>Muse AI</b> — same pill, bigger brain.</div>
-</div></section>
-
-<section id="screenshots"><div class="wrap reveal"><h2>Interface</h2><p class="sub">Rendered from the app's actual UI; sample chat/model entries illustrative.</p>
-<div class="shots">
-<figure><img src="screenshots/orbital-pill.png" alt="Orbital floating pill"><figcaption>The pill — orb, status, mic, keyboard, expand</figcaption></figure>
-<figure><img src="screenshots/orbital-ask.png" alt="Ask Orbital box"><figcaption>Keyboard opens only Ask, with visible ⏎ Enter</figcaption></figure>
-<figure><img src="screenshots/orbital-listening.png" alt="Listening with live transcript"><figcaption>Listening — waveform + your words, live</figcaption></figure>
-<figure><img src="screenshots/orbital-settings-llm.png" alt="Local LLM settings"><figcaption>Settings → Local LLM catalog</figcaption></figure>
-</div></div></section>
-
-<section id="how"><div class="wrap reveal"><h2>How to use</h2>
-<h3>Install</h3><ol><li>Click <b>⬇ Download OrbitalSetup</b> above → <b>OrbitalSetup.exe</b> (permanent) or portable <b>OrbitalAgent.exe</b>.</li><li>SmartScreen: <b>More info → Run anyway</b>.</li><li>Pill appears top-center. Reopen with <code>Ctrl+Shift+Space</code> or tray.</li></ol>
-<h3>Talk or type</h3><ul><li><b>🎤 Mic</b> — speak, watch live transcript, Orbital acts.</li><li><b>⌨️ Keyboard</b> — only Ask box; ⏎ Enter sends.</li><li><b>⌄ Expand</b> — Live, Voice, Stop/Resume, history, Settings.</li><li><b>Wake:</b> “Orbital, notepad kholo” · <b>Manual:</b> mic off until tap.</li></ul>
-<h3>Pick a brain (top selector)</h3><ul><li><b>Orbital Brain</b> — built-in offline default.</li><li><b>Local LLM</b> — Settings → Local LLM download once; stored on PC, auto-loads after reinstall, no redownload.</li><li><b>Muse AI</b> — Connect → Ready → Copy → paste to Muse.</li><li><b>Other AI</b> — Settings → AI Connect.</li></ul>
-<div class="callout"><b>Safe Mode:</b> ON asks Allow/Cancel before risky actions; OFF runs lawful actions freely. Shell/admin, delete, send, install, payment, personal data, passwords always ask.</div>
-</div></section>
-
-<section id="models"><div class="wrap reveal"><h2>Supported Local LLM models</h2>
-<p class="sub">Best: download inside Orbital (Settings → Local LLM) — size/license shown, RAM-fit, resume, SHA-256 verified. Models live in <code>%LocalAppData%\Orbital\models</code>, survive uninstall/reinstall/update, auto-detected and loaded — never redownloaded. Or direct GGUF:</p>
-<table><thead><tr><th>Model</th><th>Size</th><th>RAM</th><th>License</th><th>Download</th></tr></thead><tbody>
-<tr><td>Qwen2.5 0.5B</td><td>0.5 GB</td><td>2 GB</td><td>Apache-2.0</td><td><a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf">GGUF ⬇</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF">repo</a></td></tr>
-<tr><td>Qwen2.5 1.5B</td><td>1.1 GB</td><td>4 GB</td><td>Apache-2.0</td><td><a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf">GGUF ⬇</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF">repo</a></td></tr>
-<tr><td>Qwen2.5 3B</td><td>2.1 GB</td><td>6 GB</td><td>Qwen License</td><td><a href="https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf">GGUF ⬇</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF">repo</a></td></tr>
-<tr><td>Gemma 3 4B</td><td>2.5 GB</td><td>8 GB</td><td>Gemma Terms</td><td><a href="https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf">GGUF ⬇</a> · <a href="https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF">repo</a></td></tr>
-<tr><td>Qwen2.5 7B ⭐</td><td>4.7 GB</td><td>10 GB</td><td>Apache-2.0</td><td><a href="https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf">GGUF ⬇</a> · <a href="https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF">repo</a></td></tr>
-<tr><td>Llama 3.1 8B</td><td>4.9 GB</td><td>10 GB</td><td>Llama 3.1 Community</td><td><a href="https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf">GGUF ⬇</a> · <a href="https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF">repo</a></td></tr>
-<tr><td>Qwen2.5 14B</td><td>9.0 GB</td><td>16 GB</td><td>Apache-2.0</td><td><a href="https://huggingface.co/bartowski/Qwen2.5-14B-Instruct-GGUF/resolve/main/Qwen2.5-14B-Instruct-Q4_K_M.gguf">GGUF ⬇</a> · <a href="https://huggingface.co/bartowski/Qwen2.5-14B-Instruct-GGUF">repo</a></td></tr>
-</tbody></table>
-<p class="sub" style="margin-top:14px">All Q4_K_M GGUF. Any standard single-file .gguf can be added via “Add your own .gguf”. When a Local LLM acts, Orbital validates every step — never raw shell.</p>
-</div></section>
-
-<section id="faq"><div class="wrap reveal"><h2>FAQ</h2>
-<h3>Data sent anywhere?</h3><p class="sub">Built-in brain, voice, Local LLM: on your laptop. Only online brains (Muse/other AI) use internet. Wake opt-in on-device; Manual = mic fully off.</p>
-<h3>Reinstall korle model abar download?</h3><p class="sub">No. Models stay in <code>%LocalAppData%\Orbital\models</code> through uninstall/reinstall/update; Orbital auto-detects and loads the selected model.</p>
-<h3>Muse connect fails?</h3><p class="sub">Retry; copy only after <b>Ready</b> (now screen-verified); Diagnostics shows the failed stage.</p>
-<h3>Voice hears nothing?</h3><p class="sub">Settings → Voice → Mic test; Windows mic permission; Voice repair.</p>
-<h3>Honest status</h3><p class="sub">Young, fast-moving, automated-test covered; installer shortcuts/autostart, wake accuracy, 4B+ Bangla quality, GPU offload, and relay screenshot transfer still verifying on real laptops. Permanent relay needs a one-time free Cloudflare deploy by the owner; until then verified tunnel fallback is used.</p>
-</div></section>
-
-<footer><div class="wrap">Orbital Agent v7.7.0 · Brain v4.1 · <a href="https://github.com/khalidhasan11/orbital-agent">GitHub</a> · <a href="https://github.com/khalidhasan11/orbital-agent/releases/tag/v7.7.0">Release v7.7.0</a><br>Bundled: llama.cpp (MIT), whisper.cpp (MIT); model licenses shown before download.</div></footer>
-<script>
-(function(){
-var dl=document.getElementById('download'),btns=document.querySelectorAll('[data-dl]'),hideTimer=null;
-/* Download options stay hidden on page open — they appear only after a Download click. */
-function set(open){
-  btns.forEach(function(b){b.setAttribute('aria-expanded',open?'true':'false')});
-  dl.setAttribute('aria-hidden',open?'false':'true');
-  if(open){
-    clearTimeout(hideTimer);dl.hidden=false;
-    requestAnimationFrame(function(){requestAnimationFrame(function(){dl.classList.add('open')})});
-    setTimeout(function(){dl.scrollIntoView({behavior:'smooth',block:'nearest'})},60);
-  }else{
-    dl.classList.remove('open');
-    hideTimer=setTimeout(function(){if(!dl.classList.contains('open'))dl.hidden=true},520);
-  }
-}
-btns.forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(!dl.classList.contains('open'))})});
-document.addEventListener('click',function(e){if(dl.classList.contains('open')&&!dl.contains(e.target))set(false)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dl.classList.contains('open'))set(false)});
-/* Never auto-open from a #download link/hash left in the URL. */
-if(location.hash==='#download'&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);
-var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-var cio=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;cio.unobserve(en.target);var el=en.target,end=+el.dataset.count,t0=performance.now();
-function tick(t){var k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(end*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(k<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)})},{threshold:.5});
-document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
-/* Reveal fallback: never leave sections invisible. */
-setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight*1.2)el.classList.add('in')})},900);
-/* Lightweight twinkling stars / particles, visible on open. */
-var cv=document.getElementById('stars');
-if(cv&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  var ctx=cv.getContext('2d'),stars=[],W,H;
-  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
-    stars=Array.from({length:Math.min(130,Math.floor(W/11))},function(){return{x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.9+.4,s:Math.random()*.35+.08,p:Math.random()*6.28,c:Math.random()<.25?'139,124,246':'45,212,191'}})}
-  size();addEventListener('resize',size);
-  (function draw(t){ctx.clearRect(0,0,W,H);
-    stars.forEach(function(st){st.y-=st.s;if(st.y<-4){st.y=H+4;st.x=Math.random()*W}
-      var a=.35+.65*Math.abs(Math.sin(t/700+st.p));
-      ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,6.29);ctx.fillStyle='rgba('+st.c+','+a+')';ctx.shadowBlur=9;ctx.shadowColor='rgba('+st.c+',.9)';ctx.fill()});
-    requestAnimationFrame(draw)})(0);
-}
-})();
-</script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home — Orbital Agent</title><meta name="description" content="Orbital Agent — a small floating AI assistant for Windows with its own brain, local LLM models and voice.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='%232dd4bf'/><circle cx='50' cy='50' r='46' fill='none' stroke='%238b7cf6' stroke-width='5' stroke-dasharray='10 8'/></svg>">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-orb"></span>Orbital <em>Agent</em></a>
+<button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="main-nav" id="mainNav"><a href="index.html" class="active">Home</a><a href="features.html" class="">Features</a><a href="brain.html" class="">Brain</a><a href="models.html" class="">Models</a><a href="guide.html" class="">Guide</a><a href="screenshots.html" class="">Screenshots</a><a href="faq.html" class="">FAQ</a><a class="nav-cta" href="download.html">⬇ Download</a></nav></header>
+<main>
+<section class="hero"><div class="hero-text reveal"><p class="eyebrow">Orbital v7.8.0 · Brain v4.1 · Windows</p>
+<h1>A small floating <span class="grad">AI assistant</span> for your laptop.</h1>
+<p class="lead">Orbital lives as a cute pill at the top of your screen — idle, it shrinks to a tiny orb in the corner. Talk or type in English, বাংলা or roman Bangla, and it answers and does things: open apps, type, click, find deep Windows settings.</p>
+<div class="dl-wrap"><button class="btn btn-big dl-toggle" aria-expanded="false">⬇ Download OrbitalSetup</button>
+<div class="dl-panel" hidden aria-hidden="true"><h3>Download Orbital v7.8.0 — pick one</h3><div class="dl-grid"><a class="dl-opt" href="https://github.com/khalidhasan11/orbital-agent/releases/download/v7.8.0/OrbitalSetup.exe"><b>⬇ OrbitalSetup.exe</b><span class="dl-size">44 MB</span><small>Permanent install — recommended. Start Menu, optional Desktop + autostart, uninstaller.</small></a><a class="dl-opt" href="https://github.com/khalidhasan11/orbital-agent/releases/download/v7.8.0/OrbitalAgent.exe"><b>⬇ OrbitalAgent.exe</b><span class="dl-size">42 MB</span><small>Portable — just double-click, no install.</small></a><a class="dl-opt" href="https://github.com/khalidhasan11/orbital-agent/releases/download/v7.8.0/orbital-brain-v4.1.orbitalbrain"><b>⬇ Orbital Brain v4.1</b><span class="dl-size">12 MB</span><small>Our own brain file (normally one-click Brain Update inside Orbital).</small></a><a class="dl-opt" href="models.html"><b>⬇ Local LLM models</b><span class="dl-size">0.5–9 GB</span><small>Qwen · Gemma · Llama GGUF — or download inside Orbital Settings.</small></a><a class="dl-opt" href="https://github.com/khalidhasan11/orbital-agent/releases/download/v7.8.0/orbital-agent-v7.8.zip"><b>⬇ Source code (.zip)</b><span class="dl-size">31 MB</span><small>Full source for this release.</small></a><a class="dl-opt" href="https://github.com/khalidhasan11/orbital-agent/releases/download/v7.8.0/SUPPORTED-LLM-MODELS.md"><b>⬇ Supported models list</b><span class="dl-size">MD</span><small>Model links + SHA-256 checksums.</small></a></div>
+<p class="note">Windows SmartScreen may warn (unsigned app): <b>More info → Run anyway</b>. Windows 10/11 64-bit.</p></div></div>
+<p class="hero-links"><a href="guide.html">How to use →</a> · <a href="features.html">All features</a> · <a href="screenshots.html">Screenshots</a></p></div>
+<div class="hero-art reveal"><div class="orb-stage" aria-hidden="true"><div class="orb"><span class="eye l"></span><span class="eye r"></span><span class="smile"></span><span class="blush l"></span><span class="blush r"></span></div><div class="ring r1"><i></i></div><div class="ring r2"><i></i></div></div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><img class="hero-shot" src="screenshots/orbital-pill.png" alt="Orbital floating pill"></div></section>
+<div class="marquee"><div class="marquee-track"><span>Wake word “Orbital”</span><span>Local LLM GGUF</span><span>Own Brain v4.1</span><span>Connect Muse</span><span>Live screen</span><span>Safe Mode</span><span>বাংলা + English</span><span>One-click update</span><span>No API key</span><span>Offline voice</span><span>Wake word “Orbital”</span><span>Local LLM GGUF</span><span>Own Brain v4.1</span><span>Connect Muse</span><span>Live screen</span><span>Safe Mode</span><span>বাংলা + English</span><span>One-click update</span><span>No API key</span><span>Offline voice</span></div></div>
+<section class="section reveal"><h2>Four brains. You choose.</h2><div class="cards">
+<a class="card" href="brain.html"><h3>🧠 Orbital Brain</h3><p>Our own 11.2M-parameter neural brain, built in. Offline, instant, deep Windows knowledge.</p><b>Meet the brain →</b></a>
+<a class="card" href="models.html"><h3>🤖 Local LLM</h3><p>Real open LLM models (GGUF) running inside Orbital — Qwen, Gemma, Llama. No Ollama, no API key.</p><b>See models →</b></a>
+<a class="card" href="guide.html#connect"><h3>✦ Muse AI</h3><p>One-click Connect Muse: Ready → Copy → paste. Muse answers and acts as Orbital.</p><b>How it works →</b></a>
+<a class="card" href="features.html"><h3>☁ Other AI</h3><p>OpenRouter, Ollama and more via AI Connect. Exactly one brain acts at a time — never a silent switch.</p><b>All features →</b></a></div></section>
+<section class="section split reveal"><div><h2>Talk to it. It listens first, then acts.</h2>
+<p>Say <b>“Orbital, notepad kholo”</b> in Wake mode, or tap the mic in Manual mode. You see <i>Listening…</i> with a live waveform and your words appearing, then Orbital does it — and <b>Stop</b> always halts it, turning into <b>Resume</b> in the same place.</p>
+<a class="btn" href="guide.html">Read the guide</a></div>
+<img class="shot" src="screenshots/orbital-listening.png" alt="Orbital listening with live waveform"></section>
+<section class="section reveal"><h2>Explore Orbital</h2><div class="cards">
+<a class="card" href="download.html"><h3>⬇ Download</h3><p>Setup, portable, brain and source — direct links, no GitHub hunting.</p></a>
+<a class="card" href="screenshots.html"><h3>🖼 Screenshots</h3><p>Pill, Ask box, listening, panel and Local LLM settings.</p></a>
+<a class="card" href="faq.html"><h3>❓ FAQ</h3><p>SmartScreen, connect, voice, speed — quick answers.</p></a></div></section></main><footer class="site-footer"><div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="brand-orb"></span>Orbital <em>Agent</em></a>
+<p>A small floating AI assistant for Windows. English · বাংলা · roman Bangla.</p></div>
+<div><h4>Product</h4><a href="features.html">Features</a><a href="brain.html">Orbital Brain</a><a href="models.html">Local LLM models</a><a href="screenshots.html">Screenshots</a></div>
+<div><h4>Help</h4><a href="guide.html">How to use</a><a href="faq.html">FAQ & troubleshooting</a><a href="download.html">Download</a></div>
+<div><h4>Project</h4><a href="https://github.com/khalidhasan11/orbital-agent">GitHub</a><a href="https://github.com/khalidhasan11/orbital-agent/releases/tag/v7.8.0">Release v7.8.0</a><a href="https://github.com/khalidhasan11/orbital-agent/releases/download/v7.8.0/SUPPORTED-LLM-MODELS.md">Supported models list</a></div>
+</div><p class="foot-note">Orbital Agent v7.8.0 · Brain v4.1 · Provided as-is. Bundled llama.cpp / whisper.cpp keep their MIT licenses; model licenses are shown before download.</p></footer>
+<script src="assets/app.js"></script></body></html>
