@@ -1,0 +1,9 @@
+name = "orbital-relay"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+[[durable_objects.bindings]]
+name = "ORBITAL_ROOM"
+class_name = "OrbitalRoom"
+[[migrations]]
+tag = "v1"
+new_classes = ["OrbitalRoom"]
