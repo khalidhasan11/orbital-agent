@@ -18,8 +18,11 @@ nav{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}nav .
 .hero h1{font-size:clamp(2rem,5.5vw,3.5rem);line-height:1.15;margin:0 0 14px}.grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--violet),var(--accent));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:grad 7s linear infinite}@keyframes grad{to{background-position:220% 0}}
 .hero p{color:var(--muted);font-size:1.15rem;max-width:700px;margin:0 auto 26px}.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.note{font-size:.9rem;color:var(--muted);margin-top:14px}
 .hero>div>img{margin-top:38px;box-shadow:0 24px 70px rgba(0,0,0,.55);border:1px solid var(--border)}
-.dl{max-width:760px;margin:22px auto 0;text-align:left;background:rgba(20,27,36,.96);border:1px solid var(--border);border-radius:20px;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.5);opacity:0;transform:translateY(-8px) scale(.99);pointer-events:none;max-height:0;overflow:hidden;transition:opacity .35s,transform .35s,max-height .45s}
-.dl.open{opacity:1;transform:none;pointer-events:auto;max-height:900px}
+.dl{max-width:760px;margin:22px auto 0;text-align:left;background:rgba(20,27,36,.96);border:1px solid var(--border);border-radius:20px;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(-14px) scale(.98);pointer-events:none;max-height:0;overflow:hidden;transition:opacity .38s ease,transform .38s cubic-bezier(.2,.9,.25,1.15),max-height .5s ease,visibility 0s linear .5s}
+.dl[hidden]{display:none!important}
+.dl.open{opacity:1;visibility:visible;transform:none;pointer-events:auto;max-height:900px;transition:opacity .38s ease,transform .38s cubic-bezier(.2,.9,.25,1.15),max-height .5s ease,visibility 0s}
+.dl.open a.opt{animation:dlIn .45s ease both}.dl.open a.opt:nth-of-type(2){animation-delay:.05s}.dl.open a.opt:nth-of-type(3){animation-delay:.1s}.dl.open a.opt:nth-of-type(4){animation-delay:.15s}.dl.open a.opt:nth-of-type(5){animation-delay:.2s}.dl.open a.opt:nth-of-type(6){animation-delay:.25s}
+@keyframes dlIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .dl h3{margin:12px 14px 4px}.dl .sub2{color:var(--muted);margin:0 14px 10px;font-size:.93rem}
 .dl a.opt{display:flex;gap:14px;align-items:center;padding:14px;border-radius:14px;text-decoration:none;color:var(--text);transition:background .2s,transform .2s}.dl a.opt:hover{background:var(--panel2);transform:translateX(4px)}
 .dl .ic{font-size:1.5rem;width:44px;height:44px;display:grid;place-items:center;background:var(--panel2);border-radius:12px;flex:none}.dl b{display:block}.dl small{color:var(--muted)}.dl .size{margin-left:auto;color:var(--accent2);font-weight:700;white-space:nowrap}
@@ -38,17 +41,17 @@ footer{border-top:1px solid var(--border);margin-top:64px;padding:28px 0 44px;co
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#">◉ Orbital <span>Agent</span></a>
-<a href="#download">Download</a><a href="#features">Features</a><a href="#brain">Orbital Brain</a><a href="#screenshots">Screenshots</a><a href="#how">How to use</a><a href="#models">Local LLM</a><a href="#faq">FAQ</a><span class="spacer"></span>
-<button class="btn" data-dl aria-expanded="false">⬇ Download</button></nav></div></header>
+<a href="#download" data-dl aria-expanded="false" aria-controls="download">Download</a><a href="#features">Features</a><a href="#brain">Orbital Brain</a><a href="#screenshots">Screenshots</a><a href="#how">How to use</a><a href="#models">Local LLM</a><a href="#faq">FAQ</a><span class="spacer"></span>
+<button class="btn" data-dl aria-expanded="false" aria-controls="download">⬇ Download</button></nav></div></header>
 
 <div class="hero"><div class="wrap">
 <div class="orb" aria-hidden="true"><span class="ring"></span><i></i></div>
 <h1>Your laptop, <span class="grad">one small pill</span> away.</h1>
 <p>Orbital is a cute floating AI assistant for Windows. Talk or type — English, বাংলা, or roman Bangla — and it answers and does things on your laptop. Own brain built in. No API key. No manual setup.</p>
-<div class="cta"><button class="btn" data-dl aria-expanded="false">⬇ Download OrbitalSetup</button><a class="btn ghost" href="#features">See all features</a></div>
+<div class="cta"><button class="btn" data-dl aria-expanded="false" aria-controls="download">⬇ Download OrbitalSetup</button><a class="btn ghost" href="#features">See all features</a></div>
 <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <p class="note">Windows 10/11 · permanent install or portable · current release <b>v7.7.0</b> · Brain v4.1</p>
-<div class="dl" id="download" role="region" aria-label="Download options">
+<div class="dl" id="download" role="region" aria-label="Download options" aria-hidden="true" hidden>
 <h3>⬇ Download Orbital v7.7.0 — pick one</h3><p class="sub2">Direct download from here. No need to go to GitHub. SmartScreen may warn (unsigned): <b>More info → Run anyway</b>.</p>
 <a class="opt" href="https://github.com/khalidhasan11/orbital-agent/releases/download/v7.7.0/OrbitalSetup.exe"><span class="ic">💾</span><span><b>OrbitalSetup.exe — permanent install ⭐ recommended</b><small>Start Menu shortcut, optional Desktop/autostart, uninstaller. Install once, never open the download file again.</small></span><span class="size">44 MB</span></a>
 <a class="opt" href="https://github.com/khalidhasan11/orbital-agent/releases/download/v7.7.0/OrbitalAgent.exe"><span class="ic">🫧</span><span><b>OrbitalAgent.exe — portable</b><small>No install. Double-click and use.</small></span><span class="size">42 MB</span></a>
@@ -146,12 +149,25 @@ footer{border-top:1px solid var(--border);margin-top:64px;padding:28px 0 44px;co
 <footer><div class="wrap">Orbital Agent v7.7.0 · Brain v4.1 · <a href="https://github.com/khalidhasan11/orbital-agent">GitHub</a> · <a href="https://github.com/khalidhasan11/orbital-agent/releases/tag/v7.7.0">Release v7.7.0</a><br>Bundled: llama.cpp (MIT), whisper.cpp (MIT); model licenses shown before download.</div></footer>
 <script>
 (function(){
-var dl=document.getElementById('download'),btns=document.querySelectorAll('[data-dl]');
-function set(open){dl.classList.toggle('open',open);btns.forEach(function(b){b.setAttribute('aria-expanded',open)});if(open)dl.scrollIntoView({behavior:'smooth',block:'nearest'})}
-btns.forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();set(!dl.classList.contains('open'))})});
+var dl=document.getElementById('download'),btns=document.querySelectorAll('[data-dl]'),hideTimer=null;
+/* Download options stay hidden on page open — they appear only after a Download click. */
+function set(open){
+  btns.forEach(function(b){b.setAttribute('aria-expanded',open?'true':'false')});
+  dl.setAttribute('aria-hidden',open?'false':'true');
+  if(open){
+    clearTimeout(hideTimer);dl.hidden=false;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){dl.classList.add('open')})});
+    setTimeout(function(){dl.scrollIntoView({behavior:'smooth',block:'nearest'})},60);
+  }else{
+    dl.classList.remove('open');
+    hideTimer=setTimeout(function(){if(!dl.classList.contains('open'))dl.hidden=true},520);
+  }
+}
+btns.forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(!dl.classList.contains('open'))})});
 document.addEventListener('click',function(e){if(dl.classList.contains('open')&&!dl.contains(e.target))set(false)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
-if(location.hash==='#download')set(true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dl.classList.contains('open'))set(false)});
+/* Never auto-open from a #download link/hash left in the URL. */
+if(location.hash==='#download'&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 var cio=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;cio.unobserve(en.target);var el=en.target,end=+el.dataset.count,t0=performance.now();
