@@ -77,3 +77,5 @@ var sy=0;addEventListener('scroll',function(){sy=scrollY;},{passive:true});
     s.el.style.transform='translate('+s.x+'px,'+s.y+'px) rotate('+((1-s.life)*140)+'deg) scale('+s.life+')';});
   requestAnimationFrame(frame);})();
 })();
+// Static/cache fallback: never leave reveal/download dependent on observer timing
+setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});},350);
