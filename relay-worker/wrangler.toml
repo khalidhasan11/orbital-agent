@@ -6,5 +6,15 @@ name = "ORBITAL_ROOM"
 class_name = "OrbitalRoom"
 [[migrations]]
 tag = "v1"
-new_classes = ["OrbitalRoom"]
+new_sqlite_classes = ["OrbitalRoom"]
 # trigger Cloudflare build
+
+
+
+
+
+
+
+
+
+
