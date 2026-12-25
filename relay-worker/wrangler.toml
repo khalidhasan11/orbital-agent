@@ -7,3 +7,4 @@ class_name = "OrbitalRoom"
 [[migrations]]
 tag = "v1"
 new_classes = ["OrbitalRoom"]
+# trigger Cloudflare build
