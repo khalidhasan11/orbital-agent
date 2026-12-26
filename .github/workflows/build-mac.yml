@@ -1,0 +1,116 @@
+name: Build Orbital Mac (packaged)
+
+# Builds the real packaged Mac app on a macOS runner: universal
+# (arm64 + x86_64, macOS 14+) OrbitalCapture helper in
+# Contents/Helpers and OrbitalShell in Contents/MacOS, nested
+# ad-hoc signing, then bundle signing and strict verification.
+# This is local ad-hoc signing only: NOT Developer ID signing and
+# NOT notarization. Permission re-approval after an update may
+# still be needed.
+#
+# Run manually (Actions > Build Orbital Mac > Run workflow) to get
+# the zip as a workflow artifact, or push a v* tag to also attach
+# the Mac zip to that GitHub release.
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Optional existing release tag to attach the Mac zip to (e.g. v7.21.12)"
+        required: false
+        type: string
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Read version
+        id: version
+        run: |
+          VERSION="$(sed -n 's/.*const Version = "\([^"]*\)".*/\1/p' internal/config/config.go | head -1)"
+          test -n "$VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Orbital v$VERSION"
+
+      - name: Test
+        run: go test ./...
+
+      - name: Build packaged universal Orbital.app
+        run: bash macos/build-mac.sh
+
+      - name: Verify packaged layout, signing and architectures
+        run: |
+          set -euo pipefail
+          APP="dist-mac/Orbital.app"
+          ZIP="dist-mac/OrbitalMac-v${{ steps.version.outputs.version }}.zip"
+          # Packaged layout must be inside the zip itself, not staged later.
+          test -x "$APP/Contents/MacOS/Orbital"
+          test -x "$APP/Contents/MacOS/OrbitalShell"
+          test -x "$APP/Contents/Helpers/OrbitalCapture"
+          unzip -l "$ZIP" | grep -q "Orbital.app/Contents/Helpers/OrbitalCapture"
+          unzip -l "$ZIP" | grep -q "Orbital.app/Contents/MacOS/OrbitalShell"
+          unzip -l "$ZIP" | grep -q "Orbital.app/Contents/MacOS/Orbital"
+          # Universal + macOS 14 minimum on every binary.
+          for bin in "$APP/Contents/MacOS/Orbital" "$APP/Contents/MacOS/OrbitalShell" "$APP/Contents/Helpers/OrbitalCapture"; do
+            lipo -info "$bin"
+            lipo "$bin" -verify_arch arm64 x86_64
+          done
+          /usr/libexec/PlistBuddy -c "Print :LSMinimumSystemVersion" "$APP/Contents/Info.plist" | grep -qx "14.0"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Contents/Info.plist" \
+            | grep -qx "${{ steps.version.outputs.version }}"
+          # Ad-hoc nested + bundle signing must verify strictly.
+          codesign --verify --deep --strict "$APP"
+          codesign -dv "$APP" 2>&1 | grep -q "Identifier=io.github.khalidhasanbhuiyan.orbital-agent"
+          codesign -dv "$APP" 2>&1 | grep -q "Signature=adhoc"
+          ls -lh dist-mac/
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OrbitalMac-v${{ steps.version.outputs.version }}
+          path: |
+            dist-mac/OrbitalMac-v${{ steps.version.outputs.version }}.zip
+            dist-mac/orbital-agent-darwin-arm64
+            dist-mac/orbital-agent-darwin-amd64
+            dist-mac/orbital-agent-darwin-universal
+            dist-mac/SHA256SUMS-mac.txt
+          if-no-files-found: error
+
+      - name: Attach Mac zip to release
+        if: startsWith(github.ref, 'refs/tags/') || inputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag || github.ref_name }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              "dist-mac/OrbitalMac-v${VERSION}.zip" \
+              dist-mac/orbital-agent-darwin-arm64 \
+              dist-mac/orbital-agent-darwin-amd64 \
+              dist-mac/orbital-agent-darwin-universal \
+              dist-mac/SHA256SUMS-mac.txt \
+              --clobber
+          else
+            gh release create "$TAG" \
+              "dist-mac/OrbitalMac-v${VERSION}.zip" \
+              dist-mac/orbital-agent-darwin-arm64 \
+              dist-mac/orbital-agent-darwin-amd64 \
+              dist-mac/orbital-agent-darwin-universal \
+              dist-mac/SHA256SUMS-mac.txt \
+              --title "Orbital v${VERSION}" \
+              --notes "Orbital v${VERSION}. Mac (macOS 14+): download OrbitalMac-v${VERSION}.zip, unzip, move Orbital.app to Applications, and open it."
+          fi
